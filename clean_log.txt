@@ -1,0 +1,272 @@
+﻿python : 2026-03-13 
+19:30:40.214182: I tens
+orflow/core/util/port.c
+c:153] oneDNN custom 
+operations are on. You 
+may see slightly 
+different numerical 
+results due to 
+floating-point 
+round-off errors from 
+different computation 
+orders. To turn them 
+off, set the 
+environment variable `T
+F_ENABLE_ONEDNN_OPTS=0`
+.
+At line:1 char:1
++ python train_waste_cl
+assifier.py > 
+train_log2.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (2026-03-13 19   
+ :3...ONEDNN_OPTS=0    
+`.:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+2026-03-13 
+19:30:41.163970: I tens
+orflow/core/util/port.c
+c:153] oneDNN custom 
+operations are on. You 
+may see slightly 
+different numerical 
+results due to 
+floating-point 
+round-off errors from 
+different computation 
+orders. To turn them 
+off, set the 
+environment variable `T
+F_ENABLE_ONEDNN_OPTS=0`
+.
+WARNING:tensorflow:From
+ C:\Users\feba thankam 
+moni\AppData\Local\Prog
+rams\Python\Python311\L
+ib\site-packages\tf_ker
+as\src\losses.py:2976: 
+The name tf.losses.spar
+se_softmax_cross_entrop
+y is deprecated. 
+Please use tf.compat.v1
+.losses.sparse_softmax_
+cross_entropy instead.
+
+Starting AI Pipeline for TrackWise Waste Classification...
+WARNING: Dataset copying logic needs to be implemented depending on your raw downloaded dataset structure.
+Target structure created at: dataset
+Found 48 images belonging to 3 classes.
+Found 12 images belonging to 3 classes.
+Found 15 images belonging to 3 classes.
+2026-03-13 
+19:30:47.293192: I tens
+orflow/core/platform/cp
+u_feature_guard.cc:210]
+ This TensorFlow 
+binary is optimized to 
+use available CPU 
+instructions in 
+performance-critical 
+operations.
+To enable the 
+following 
+instructions: SSE3 
+SSE4.1 SSE4.2 AVX AVX2 
+AVX_VNNI FMA, in other 
+operations, rebuild 
+TensorFlow with the 
+appropriate compiler 
+flags.
+C:\Users\feba thankam m
+oni\AppData\Local\Progr
+ams\Python\Python311\Li
+b\site-packages\keras\s
+rc\trainers\data_adapte
+rs\py_dataset_adapter.p
+y:121: UserWarning: 
+Your `PyDataset` class 
+should call `super().__
+init__(**kwargs)` in 
+its constructor. 
+`**kwargs` can include 
+`workers`, 
+`use_multiprocessing`, 
+`max_queue_size`. Do 
+not pass these 
+arguments to `fit()`, 
+as they will be 
+ignored.
+  self._warn_if_super_n
+ot_called()
+Building MobileNetV2 Model...
+Training Model...
+Epoch 1/2
+
+[1m1/2[0m [32m==========[0m[37m==========[0m [1m2s[0m 3s/step - accuracy: 0.2500 - loss: 1.8219
+[1m2/2[0m [32m====================[0m[37m[0m [1m0s[0m 499ms/step - accuracy: 0.2708 - loss: 1.7370
+[1m2/2[0m [32m====================[0m[37m[0m [1m5s[0m 2s/step - accuracy: 0.2778 - loss: 1.7087 - val_accuracy: 0.5833 - val_loss: 0.8300
+Epoch 2/2
+
+[1m1/2[0m [32m==========[0m[37m==========[0m [1m0s[0m 255ms/step - accuracy: 0.5625 - loss: 1.0919
+[1m2/2[0m [32m====================[0m[37m[0m [1m0s[0m 447ms/step - accuracy: 0.5625 - loss: 1.0220
+[1m2/2[0m [32m====================[0m[37m[0m [1m1s[0m 678ms/step - accuracy: 0.5625 - loss: 0.9986 - val_accuracy: 0.6667 - val_loss: 0.6285
+Evaluating Model...
+
+[1m1/1[0m [32m====================[0m[37m[0m [1m0s[0m 176ms/step - accuracy: 0.6667 - loss: 0.8044
+[1m1/1[0m [32m====================[0m[37m[0m [1m0s[0m 183ms/step - accuracy: 0.6667 - loss: 0.8044
+
+Test Accuracy: 0.6667
+Test Loss: 0.8044
+
+
+[1m1/1[0m [32m====================[0m[37m[0m [1m0s[0m 727ms/step
+[1m1/1[0m [32m====================[0m[37m[0m [1m1s[0m 735ms/step
+C:\Users\feba thankam m
+oni\AppData\Local\Progr
+ams\Python\Python311\Li
+b\site-packages\sklearn
+\metrics\_classificatio
+n.py:1565: UndefinedMet
+ricWarning: Precision 
+is ill-defined and 
+being set to 0.0 in 
+labels with no 
+predicted samples. Use 
+`zero_division` 
+parameter to control 
+this behavior.
+  _warn_prf(average, 
+modifier, f"{metric.cap
+italize()} is", 
+len(result))
+C:\Users\feba thankam m
+oni\AppData\Local\Progr
+ams\Python\Python311\Li
+b\site-packages\sklearn
+\metrics\_classificatio
+n.py:1565: UndefinedMet
+ricWarning: Precision 
+is ill-defined and 
+being set to 0.0 in 
+labels with no 
+predicted samples. Use 
+`zero_division` 
+parameter to control 
+this behavior.
+  _warn_prf(average, 
+modifier, f"{metric.cap
+italize()} is", 
+len(result))
+C:\Users\feba thankam m
+oni\AppData\Local\Progr
+ams\Python\Python311\Li
+b\site-packages\sklearn
+\metrics\_classificatio
+n.py:1565: UndefinedMet
+ricWarning: Precision 
+is ill-defined and 
+being set to 0.0 in 
+labels with no 
+predicted samples. Use 
+`zero_division` 
+parameter to control 
+this behavior.
+  _warn_prf(average, 
+modifier, f"{metric.cap
+italize()} is", 
+len(result))
+WARNING:absl:You are 
+saving your model as 
+an HDF5 file via 
+`model.save()` or `kera
+s.saving.save_model(mod
+el)`. This file format 
+is considered legacy. 
+We recommend using 
+instead the native 
+Keras format, e.g. `mod
+el.save('my_model.keras
+')` or `keras.saving.sa
+ve_model(model, 
+'my_model.keras')`. 
+Classification Report:
+              precision    recall  f1-score   support
+
+      Warp-C       1.00      1.00      1.00         5
+      Warp-D       0.50      1.00      0.67         5
+      Warp-S       0.00      0.00      0.00         5
+
+    accuracy                           0.67        15
+   macro avg       0.50      0.67      0.56        15
+weighted avg       0.50      0.67      0.56        15
+
+Confusion Matrix:
+[[5 0 0]
+ [0 5 0]
+ [0 5 0]]
+Exporting Models...
+Saved Keras model to model_output\waste_classifier.h5
+Traceback (most recent 
+call last):
+  File "C:\Users\feba 
+thankam moni\AI-Waste C
+lassification\train_was
+te_classifier.py", 
+line 239, in <module>
+    main()
+  File "C:\Users\feba 
+thankam moni\AI-Waste C
+lassification\train_was
+te_classifier.py", 
+line 234, in main
+    export_and_convert(
+model)
+  File "C:\Users\feba 
+thankam moni\AI-Waste C
+lassification\train_was
+te_classifier.py", 
+line 198, in 
+export_and_convert
+    model.save(saved_mo
+del_path)
+  File "C:\Users\feba 
+thankam moni\AppData\Lo
+cal\Programs\Python\Pyt
+hon311\Lib\site-package
+s\keras\src\utils\trace
+back_utils.py", line 
+122, in error_handler
+    raise e.with_traceb
+ack(filtered_tb) from 
+None
+  File "C:\Users\feba 
+thankam moni\AppData\Lo
+cal\Programs\Python\Pyt
+hon311\Lib\site-package
+s\keras\src\saving\savi
+ng_api.py", line 114, 
+in save_model
+    raise ValueError(
+ValueError: Invalid 
+filepath extension for 
+saving. Please add 
+either a `.keras` 
+extension for the 
+native Keras format 
+(recommended) or a 
+`.h5` extension. Use `m
+odel.export(filepath)` 
+if you want to export 
+a SavedModel for use 
+with 
+TFLite/TFServing/etc. 
+Received: filepath=mode
+l_output\saved_model.
