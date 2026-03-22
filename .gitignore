@@ -1,0 +1,24 @@
+# Python Environments
+.venv/
+__pycache__/
+*.pyc
+
+# Heavy Datasets (Do not push raw images to GitHub)
+dataset/
+raw_data/
+
+# Huge Model Checkpoints (Avoid hitting GitHub 100MB file limits)
+model_output/
+model_output_pushed/
+*.keras
+*.h5
+
+# Temporary/Local logs
+clean_log.txt
+train_log.txt
+train_log2.txt
+*.log
+
+# IDE Cache
+.vscode/
+.idea/

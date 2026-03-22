@@ -28,7 +28,7 @@ def prepare_dataset(source_dir, target_dir, image_size=(224, 224), split_ratio=0
     print(f"Target structure created at: {target_dir}")
 
 # 2. Data Preprocessing
-def get_data_generators(dataset_dir, batch_size=32, image_size=(224, 224)):
+def get_data_generators(dataset_dir, batch_size=16, image_size=(224, 224)):
     train_dir = os.path.join(dataset_dir, 'train')
     test_dir = os.path.join(dataset_dir, 'test')
     
@@ -101,7 +101,7 @@ def build_model(num_classes=4):
     return model
 
 # 4. Training
-def train_model(model, train_generator, validation_generator, epochs=40):
+def train_model(model, train_generator, validation_generator, class_weight_dict=None, epochs=50):
     # Phase 1: Train Classification Head
     model.compile(optimizer=Adam(learning_rate=0.001), 
                   loss='categorical_crossentropy', 
@@ -118,12 +118,17 @@ def train_model(model, train_generator, validation_generator, epochs=40):
         train_generator,
         epochs=epochs,
         validation_data=validation_generator,
-        callbacks=[early_stopping]
+        callbacks=[early_stopping],
+        class_weight=class_weight_dict
     )
     
-    # Phase 2: Fine-Tuning Entire Model
-    print("\n--- Phase 2: Fine-Tuning Entire Model ---")
-    for layer in model.layers:
+    # Phase 2: Fine-Tuning Top Layers
+    print("\n--- Phase 2: Fine-Tuning Top Layers ---")
+    # Fine-tune only from layer 100 onwards to prevent massive overfitting
+    for layer in model.layers[:100]:
+        layer.trainable = False
+        
+    for layer in model.layers[100:]:
         layer.trainable = True
         
     for layer in model.layers:
@@ -134,9 +139,12 @@ def train_model(model, train_generator, validation_generator, epochs=40):
                   loss='categorical_crossentropy', 
                   metrics=['accuracy'])
                   
+    from tensorflow.keras.callbacks import ReduceLROnPlateau
+    reduce_lr = ReduceLROnPlateau(monitor='val_loss', factor=0.5, patience=3, min_lr=1e-7)
+                  
     early_stopping_ft = EarlyStopping(
         monitor='val_loss', 
-        patience=4, 
+        patience=8, 
         restore_best_weights=True
     )
     
@@ -144,7 +152,8 @@ def train_model(model, train_generator, validation_generator, epochs=40):
         train_generator,
         epochs=epochs,
         validation_data=validation_generator,
-        callbacks=[early_stopping_ft]
+        callbacks=[early_stopping_ft, reduce_lr],
+        class_weight=class_weight_dict
     )
     
     # Merge histories for plotting
@@ -255,11 +264,16 @@ def main():
     
     train_gen, val_gen, test_gen = get_data_generators(dataset_dir)
     
+    from sklearn.utils.class_weight import compute_class_weight
+    classes = np.unique(train_gen.classes)
+    class_weights = compute_class_weight('balanced', classes=classes, y=train_gen.classes)
+    class_weight_dict = dict(enumerate(class_weights))
+    
     print("Building MobileNetV2 Model...")
-    model = build_model(num_classes=4)
+    model = build_model(num_classes=train_gen.num_classes)
     
     print("Training Model...")
-    model = train_model(model, train_gen, val_gen, epochs=40)
+    model = train_model(model, train_gen, val_gen, class_weight_dict=class_weight_dict, epochs=50)
     
     print("Evaluating Model...")
     evaluate_model(model, test_gen)
